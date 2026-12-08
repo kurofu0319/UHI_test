@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce Fig. 4b, 4c, 5a, 5c, 7a, 7b, 7c, 7d, 7e from data/Fig4, data/Fig5, data/Fig7."""
+"""Reproduce Fig. 4b, 4c, 5a, 5c, and Supplementary Fig. 1a-e from data/figures/Fig4, Fig5, SuppFig1."""
 import importlib.util
 import shutil
 import sys
@@ -18,7 +18,7 @@ import matplotlib.ticker as mticker  # noqa: E402
 
 CASES = [(864, "Norton Shores, United States"), (677, "Solna, Sweden"), (222, "Wenzhou, China"),
          (661, "Madrid, Spain"), (413, "Delhi, India")]
-ORDER7 = ["UHI-E3LLM", "LightGBM", "Random Forest", "XGBoost", "MLP", "FilterNet", "ARMD", "ST-MTM"]
+ORDER_SUPP1 = ["UHI-E3LLM", "LightGBM", "Random Forest", "XGBoost", "MLP", "FilterNet", "ARMD", "ST-MTM"]
 
 
 def serif(size=12):
@@ -135,24 +135,24 @@ def fig5c():
     S.save(fig, S.OUT / "Fig5", "Fig5c")
 
 
-# --------------------------------------------------------------------------- Fig 7a
-def fig7a():
+# --------------------------------------------------------------------------- Supplementary Fig 1a
+def supp_fig1a():
     serif(18)
     plt.rcParams.update({"mathtext.fontset": "stix"})
-    smp = pd.read_csv(S.DATA / "Fig7/Fig7a_bootstrap_samples.csv")
+    smp = pd.read_csv(S.DATA / "SuppFig1/SuppFig1a_bootstrap_samples.csv")
     smp["method"] = smp.method.replace({"UHIE3LLM": "UHI-E3LLM"})
     arrays, means, lows, highs = [], [], [], []
-    for m in ORDER7:
+    for m in ORDER_SUPP1:
         r = smp[smp.method.eq(m)].sort_values("bootstrap_id")
         v = r.mae.to_numpy(float)
         lo, hi = np.quantile(v, [0.05, 0.95])
         arrays.append(v); means.append(v.mean()); lows.append(lo); highs.append(hi)
-    y = np.arange(len(ORDER7))
+    y = np.arange(len(ORDER_SUPP1))
     fig, ax = plt.subplots(figsize=(12.4, 7.2))
     vio = ax.violinplot(arrays, positions=y, vert=False, widths=0.72, showmeans=False, showmedians=False,
                         showextrema=False)
-    for body, m in zip(vio["bodies"], ORDER7):
-        c = S.FIG7AB_METHOD_COLORS[m]
+    for body, m in zip(vio["bodies"], ORDER_SUPP1):
+        c = S.SUPP1_METHOD_COLORS[m]
         body.set_alpha(None)
         body.set_facecolor(matplotlib.colors.to_rgba(c, 0.68 if m == "UHI-E3LLM" else 0.60))
         body.set_edgecolor(matplotlib.colors.to_rgba(c, 1.0))
@@ -171,34 +171,34 @@ def fig7a():
         ax.vlines([lo, hi], yi - 0.10, yi + 0.10, color="#222222", linewidth=1.0, zorder=4)
     lx = np.maximum(highs, vr) + 0.035
     for i, (yi, lo, hi, tx) in enumerate(zip(y, lows, highs, lx)):
-        last = i == len(ORDER7) - 1
+        last = i == len(ORDER_SUPP1) - 1
         ax.text(1.98 if last else tx, yi + 0.62 if last else yi, f"90% CI: [{lo:.3f}, {hi:.3f}]",
                 ha="right" if last else "left", va="center", fontsize=20, color="#222222")
-    ax.set_yticks(y, [S.DISPLAY[m] for m in ORDER7])
+    ax.set_yticks(y, [S.DISPLAY[m] for m in ORDER_SUPP1])
     ax.get_yticklabels()[0].set_fontweight("bold")
     ax.invert_yaxis()
-    ax.set_ylim(len(ORDER7) + 0.25, -0.5)
-    ax.set_xlabel("MAE", fontsize=30)
+    ax.set_ylim(len(ORDER_SUPP1) + 0.25, -0.5)
+    ax.set_xlabel("Mean absolute error (°C)", fontsize=28)
     ax.set_xlim(0.0, 2.0)
     ax.xaxis.set_major_locator(mticker.MultipleLocator(0.2))
     ax.grid(axis="x", color="#D8D8D8", linewidth=0.8, linestyle=(0, (3, 3)))
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(axis="both", labelsize=24)
     fig.tight_layout()
-    S.save(fig, S.OUT / "Fig7", "Fig7a")
+    S.save(fig, S.OUT / "SuppFig1", "SuppFig1a")
 
 
-# --------------------------------------------------------------------------- Fig 7b
-def fig7b():
+# --------------------------------------------------------------------------- Supplementary Fig 1b
+def supp_fig1b():
     serif(18)
-    err = pd.read_csv(S.DATA / "Fig7/Fig7b_calibration_errors.csv")
+    err = pd.read_csv(S.DATA / "SuppFig1/SuppFig1b_calibration_errors.csv")
     err["method"] = err.method.replace({"UHIE3LLM": "UHI-E3LLM"})
     fig, ax = plt.subplots(figsize=(12.0, 7.5))
     xl = 3.0
-    for m in ORDER7:
+    for m in ORDER_SUPP1:
         v = np.sort(err.loc[err.method.eq(m), "abs_error"].to_numpy())
         cdf = np.arange(1, v.size + 1) / v.size
-        ax.plot(np.r_[0.0, v], np.r_[0.0, cdf], color=S.FIG7AB_METHOD_COLORS[m],
+        ax.plot(np.r_[0.0, v], np.r_[0.0, cdf], color=S.SUPP1_METHOD_COLORS[m],
                 linewidth=3.0 if m == "UHI-E3LLM" else 2.2,
                 zorder=5 if m == "UHI-E3LLM" else 3, label=S.DISPLAY[m])
     ax.axhline(0.9, color="#555555", linewidth=1.15, linestyle=(0, (4, 3)), alpha=0.8)
@@ -212,10 +212,10 @@ def fig7b():
     ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(0.985, 0.035), borderaxespad=0,
               handlelength=2.4, fontsize=22)
     fig.tight_layout()
-    S.save(fig, S.OUT / "Fig7", "Fig7b")
+    S.save(fig, S.OUT / "SuppFig1", "SuppFig1b")
 
 
-# --------------------------------------------------------------------------- Fig 7c, 7d
+# --------------------------------------------------------------------------- Supplementary Fig 1c, 1d
 def efficiency_axis(ax):
     ax.set_yscale("log")
     ax.yaxis.set_major_locator(mticker.LogLocator(base=10))
@@ -225,36 +225,36 @@ def efficiency_axis(ax):
     ax.spines[["top", "right"]].set_visible(False)
 
 
-def fig7cd():
+def supp_fig1cd():
     plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 22, "axes.labelsize": 26,
                          "xtick.labelsize": 22, "ytick.labelsize": 22, "axes.linewidth": 1.2,
                          "pdf.fonttype": 42, "ps.fonttype": 42, "mathtext.fontset": "dejavuserif"})
-    tr = pd.read_csv(S.DATA / "Fig7/Fig7c_training_time.csv")
-    inf = pd.read_csv(S.DATA / "Fig7/Fig7d_inference_time.csv")
+    tr = pd.read_csv(S.DATA / "SuppFig1/SuppFig1c_training_time.csv")
+    inf = pd.read_csv(S.DATA / "SuppFig1/SuppFig1d_inference_time.csv")
     base = lambda n: "UHI-E3LLM" if n.startswith("UHI-E3LLM") else n
     lab = lambda n: n.replace("UHI-E3LLM", r"UHI-E$^3$LLM")
     for df, col, ylabel, ylim, stem, size in (
-            (tr, "time_min", "Training time (min)", (1e-1, 1e5), "Fig7c", (12.8, 6.6)),
-            (inf, "time_ms", "Inference time (ms)", (5e-5, 1e3), "Fig7d", (10.8, 6.2))):
+            (tr, "time_min", "Training time (min)", (1e-1, 1e5), "SuppFig1c", (12.8, 6.6)),
+            (inf, "time_ms", "Inference time (ms)", (5e-5, 1e3), "SuppFig1d", (10.8, 6.2))):
         fig, ax = plt.subplots(figsize=size)
         ax.bar(range(len(df)), df[col], color=[S.METHOD_COLORS[base(n)] for n in df.method],
                edgecolor="black", linewidth=0.7, width=0.72)
         efficiency_axis(ax)
         ax.set_ylabel(ylabel)
-        ax.set_xticks(range(len(df)), [lab(n) for n in df.method], rotation=30 if stem == "Fig7d" else 35,
+        ax.set_xticks(range(len(df)), [lab(n) for n in df.method], rotation=30 if stem == "SuppFig1d" else 35,
                       ha="right")
         ax.set_ylim(*ylim)
         fig.tight_layout()
-        S.save(fig, S.OUT / "Fig7", stem, dpi=300)
+        S.save(fig, S.OUT / "SuppFig1", stem, dpi=300)
 
 
-# --------------------------------------------------------------------------- Fig 7e
-def fig7e():
+# --------------------------------------------------------------------------- Supplementary Fig 1e
+def supp_fig1e():
     plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Nimbus Roman",
                          "Liberation Serif"], "mathtext.fontset": "stix", "font.size": 18,
                          "axes.labelsize": 24, "xtick.labelsize": 19, "ytick.labelsize": 19,
                          "pdf.fonttype": 42, "ps.fonttype": 42})
-    v = pd.read_csv(S.DATA / "Fig7/Fig7e_lambda_mae.csv").sort_values("lambda")
+    v = pd.read_csv(S.DATA / "SuppFig1/SuppFig1e_lambda_mae.csv").sort_values("lambda")
     lam, mae = v["lambda"].to_numpy(), v.MAE.to_numpy()
     fig, ax = plt.subplots(figsize=(7.5, 4.7))
     ax.plot(lam, mae, color="#1F3A5F", linewidth=3.2, zorder=2)
@@ -262,15 +262,15 @@ def fig7e():
     best = mae == mae.min()
     ax.scatter(lam[best], mae[best], s=190, color="#B2182B", zorder=4)
     ax.set_xlabel(r"Penalty coefficient $\lambda$", labelpad=10)
-    ax.set_ylabel("MAE", labelpad=9)
+    ax.set_ylabel("Mean absolute error (°C)", fontsize=22, labelpad=9)
     ax.set_xticks(lam); ax.set_xlim(-0.8, 20.8)
     ax.set_ylim(0.180, 0.190); ax.set_yticks(np.linspace(0.180, 0.190, 6))
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(axis="both", width=1.3, length=6)
     fig.tight_layout()
-    S.save(fig, S.OUT / "Fig7", "Fig7e")
+    S.save(fig, S.OUT / "SuppFig1", "SuppFig1e")
 
 
 if __name__ == "__main__":
-    for fn in (fig4b, fig4c, fig5a, fig5c, fig7a, fig7b, fig7cd, fig7e):
+    for fn in (fig4b, fig4c, fig5a, fig5c, supp_fig1a, supp_fig1b, supp_fig1cd, supp_fig1e):
         fn()

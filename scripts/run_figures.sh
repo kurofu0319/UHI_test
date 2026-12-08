@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Reproduce all numerical and geographical manuscript figures (Figs. 2-7,
-# excluding hand-drawn / text-only panels: Figs. 1, 2i, 5b, 5d, and 6a).
+# Reproduce all numerical and geographical manuscript figures (Figs. 2-6 and
+# Supplementary Figs. 1-2, excluding hand-drawn / text-only panels: Figs. 1, 2i, 5b, 5d, and 6a).
 #
 # Underlying figure datasets are bundled under data/figures/.
 # Optional third-party base-map datasets required for geographical map panels
@@ -61,10 +61,10 @@ resolve_qgis_python() {
 
 echo "=== Reproducing manuscript figures into: ${FIGURE_DIR} ==="
 
-echo "[1/6] Fig. 2(a-c, g, h) ..."
+echo "[1/7] Fig. 2(a-c, g, h) ..."
 run_logged figures_fig2_abcgh "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig2_abcgh.py"
 
-echo "[2/6] Fig. 2(d-f) (headless QGIS) ..."
+echo "[2/7] Fig. 2(d-f) (headless QGIS) ..."
 fig2def_missing=()
 for required_file in \
   "${KOPPEN_TIF}" \
@@ -87,10 +87,10 @@ else
   handle_missing_external "Fig. 2(d-f)" "QGIS environment not found; set QGIS_ENV=/path/to/qgis_env"
 fi
 
-echo "[3/6] Fig. 3(a, b) ..."
+echo "[3/7] Fig. 3(a, b) ..."
 run_logged figures_fig3_ab "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig3_ab.py"
 
-echo "[4/6] Fig. 3(c-e) (CARTO Positron) ..."
+echo "[4/7] Fig. 3(c-e) (CARTO Positron) ..."
 fig3cde_missing=()
 for required_file in \
   "${NE_DIR}/ne_10m_admin_0_countries_chn/ne_10m_admin_0_countries_chn.shp" \
@@ -107,17 +107,20 @@ else
   run_logged figures_fig3_cde_carto "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig3_cde_carto.py"
 fi
 
-echo "[5/6] Fig. 4(a-c), Fig. 5(a, c), and Fig. 7(a-e) ..."
+echo "[5/7] Fig. 4(a-c), Fig. 5(a, c), and Supplementary Fig. 1(a-e) ..."
 if ! run_logged figures_fig4_a "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig4_a.py"; then
   handle_missing_external "Fig. 4(a)" "OpenStreetMap tile download failed (network access or ~/.cache/osm_tiles required)"
 fi
-run_logged figures_fig4_5_7 "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig4_5_7.py"
+run_logged figures_fig4_5_supp1 "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig4_5_supp1.py"
 
-echo "[6/6] Fig. 6(b-d) ..."
+echo "[6/7] Fig. 6(b-d) ..."
 if [[ ! -f "${NE_DIR}/ne_110m_land/ne_110m_land.shp" ]]; then
   handle_missing_external "Fig. 6(b-d)" "missing Natural Earth 1:110m land shapefile"
 else
   run_logged figures_fig6_bcd "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig6_bcd.py"
 fi
+
+echo "[7/7] Supplementary Fig. 2(a, b) ..."
+run_logged figures_supp_fig2 "${PYTHON}" -W ignore "${FIG_SCRIPTS}/supp_fig2.py"
 
 echo "=== Figure reproduction finished. Outputs saved under: ${FIGURE_DIR} ==="

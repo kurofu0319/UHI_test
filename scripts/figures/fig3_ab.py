@@ -93,7 +93,7 @@ def fig3a():
                 color="black", linewidth=1.2, clip_on=False, zorder=10)
     ax.axvline(float(np.median(values["UHI-E3LLM"])), color="black", linestyle=(0, (5, 4)),
                linewidth=1.4, alpha=0.30, zorder=0)
-    ax.set_xlabel("MAE", fontsize=21, labelpad=10)
+    ax.set_xlabel("Mean absolute error (°C)", fontsize=21, labelpad=10)
     fig.tight_layout()
     S.save(fig, OUT, "Fig3a")
 
@@ -144,7 +144,7 @@ def fig3b():
         ax.tick_params(axis="x", which="major", labelbottom=True)
         style_axis(ax)
         if i in (0, 2, 4):
-            ax.set_ylabel("MAE (°C)", fontsize=34, labelpad=12)
+            ax.set_ylabel("Mean absolute error (°C)", fontsize=30, labelpad=12)
     leg_ax.axis("off")
     leg_ax.legend([handles[m] for m in ORDER], [S.DISPLAY[m] for m in ORDER], loc="center",
                   bbox_to_anchor=(0.48, 0.54), ncol=2, frameon=False, fontsize=28, handlelength=2.0,

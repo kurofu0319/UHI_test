@@ -12,7 +12,7 @@
 | Computational efficiency measurements | `scripts/run_efficiency_measurement.sh` |
 | PPO reward sensitivity | `scripts/run_ppo_penalty_sensitivity.sh` |
 | LoRA similarity threshold | `scripts/run_lora_similarity_threshold.sh` |
-| Figs. 2(a–h), 3(a–e), 4(a–c), 5(a,c), 6(b–d), and 7(a–e) | `scripts/run_figures.sh` (curated datasets in `data/figures/`; external base maps documented in `resources/RESOURCES.md`) |
+| Figs. 2(a–h), 3(a–e), 4(a–c), 5(a,c), 6(b–d), and Supplementary Figs. 1(a–e), 2(a,b) | `scripts/run_figures.sh` (curated datasets in `data/figures/`; external base maps documented in `resources/RESOURCES.md`) |
 
 Hand-drawn diagrams, prompt examples, and text-only panels (**Figs. 1, 2(i),
 5(b,d), and 6(a)**) do not have plotting scripts.

@@ -2,7 +2,7 @@
 
 Third-party base-map datasets and online map tiles are not redistributed in this repository. Before running `bash scripts/run_figures.sh` to reproduce the geographical map panels (**Figs. 2d–f, 3c–e, 4a, and 6b–d**), download the public resources below and place them at the exact paths listed relative to the repository root.
 
-All purely statistical figure panels (**Figs. 2a–c, 2g, 2h, 3a–b, 4b–c, 5a, 5c, and 7a–e**) rely solely on the bundled datasets in `data/figures/` and require no external downloads.
+All purely statistical figure panels (**Figs. 2a–c, 2g, 2h, 3a–b, 4b–c, 5a, 5c, and Supplementary Figs. 1a–e and 2a–b**) rely solely on the bundled datasets in `data/figures/` and require no external downloads.
 
 ## 1. Köppen–Geiger Climate Classification (1991–2020, 1 km) — used in Fig. 2(d–f)
 

@@ -16,8 +16,8 @@ RES = Path(os.environ.get("FIGURE_RESOURCES_DIR", ROOT / "resources"))
 NE = RES / "natural_earth"
 OUT = Path(os.environ.get("FIGURE_DIR", ROOT / "outputs" / "figures"))
 
-# ---- unified method palette (Fig. 3a-b & Fig. 7a-b: non-purple, CVD-safe) --
-FIG3_METHOD_COLORS = {
+# ---- unified method palette (Fig. 3a-b & Supplementary Fig. 1a-d: non-purple, CVD-safe) --
+METHOD_COLORS = {
     "UHI-E3LLM": "#B2182B",
     "LightGBM": "#0E3562",
     "Random Forest": "#2171B5",
@@ -27,19 +27,8 @@ FIG3_METHOD_COLORS = {
     "ARMD": "#F0945D",
     "ST-MTM": "#26292E",
 }
-FIG7AB_METHOD_COLORS = FIG3_METHOD_COLORS
-
-# ---- method palette (Fig. 7c-d) -------------------------------------------
-METHOD_COLORS = {
-    "UHI-E3LLM": "#B2182B",
-    "LightGBM": "#1A3A6B",
-    "Random Forest": "#2E6A9E",
-    "XGBoost": "#6C9FC6",
-    "MLP": "#B5CFE3",
-    "FilterNet": "#D55607",
-    "ARMD": "#FA8F24",
-    "ST-MTM": "#FED778",
-}
+FIG3_METHOD_COLORS = METHOD_COLORS
+SUPP1_METHOD_COLORS = METHOD_COLORS
 DISPLAY = {m: (r"UHI-E$^3$LLM" if m == "UHI-E3LLM" else m) for m in METHOD_COLORS}
 
 # ---- five case-study cities (Fig. 4b): Crameri lipari ---------------------
@@ -120,11 +109,11 @@ def save(fig, out_dir: Path, stem: str, dpi=600):
 
 
 def deg_label(value, axis):
-    v = round(float(value), 1)
+    v = int(round(float(value)))
     if axis == "lon":
         if abs(v) != 180:
             v = ((v + 180) % 360) - 180
         hemi = "" if abs(v) == 180 else ("E" if v > 0 else ("W" if v < 0 else ""))
     else:
         hemi = "N" if v > 0 else ("S" if v < 0 else "")
-    return f"{abs(v):g}°{hemi}"
+    return f"{abs(v):d}°{hemi}"
