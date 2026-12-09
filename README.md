@@ -11,12 +11,12 @@ can be used for the resource-limited demo.
 
 ```text
 UHI_E3LLM/
-|-- baseline/                   # Official repository references and default-parameter guide for the seven baselines
-|-- data/                       # Versioned figure datasets (data/figures/); downloaded Zenodo datasets are ignored
+|-- baseline/                   # Official baseline repository references
+|-- data/                       # Datasets for figure reproduction
 |-- docs/                       # Inputs, splits, and manuscript-to-code map
-|-- environment/                # Unified locked environment for all workflows
+|-- environment/                # Environment for all workflows
 |-- resources/                  # External base-map guide (RESOURCES.md) and QGIS layout calibration
-|-- scripts/                    # Executable manuscript workflows and figure plotting scripts (scripts/figures/)
+|-- scripts/                    # Executable manuscript workflows and figure plotting scripts
 |-- src/                        # UHI-E3LLM training, inference, reward, and parsing
 |-- LICENSE
 |-- README.md
@@ -271,7 +271,7 @@ ablation workflows. Comparative baseline references are listed in
 ## Figure reproduction
 
 All numerical and geographical manuscript panels — **Figs. 2(a–h), 3(a–e),
-4(a–c), 5(a,c), 6(b–d), and Supplementary Figs. 1(a–e) and 2(a,b)** — can be
+4(a–c), 5(a,c), 6(b–d), and Supplementary Figs. 1(a,b) and 2(a–e)** — can be
 reproduced directly with a single command from the curated datasets in
 `data/figures/` and the self-contained plotting scripts in `scripts/figures/`.
 Only hand-drawn schematic or text-only panels (**Figs. 1, 2(i), 5(b,d), and
@@ -283,7 +283,7 @@ repository. Before generating the geographical map panels (**Figs. 2(d–f),
 3(c–e), 4(a), and 6(b–d)**), download and place the public base-map files as
 specified in [resources/RESOURCES.md](resources/RESOURCES.md). All statistical
 panels (**Figs. 2(a–c,g,h), 3(a,b), 4(b,c), 5(a,c), and Supplementary Figs.
-1(a–e) and 2(a,b)**) run with no external base-map files.
+1(a,b) and 2(a–e)**) run with no external base-map files.
 
 ```bash
 conda activate uhi-e3llm
@@ -311,14 +311,14 @@ The following table maps the executable workflows to the experiments, tables, an
 | `scripts/run_module_ablations.sh` | Module-level ablations | Table 3 |
 | `scripts/run_component_ablations.sh` | Component-level ablations | Table 3 |
 | `scripts/run_case_study_outputs.sh` | Five-city predictions and LIME analysis | Fig. 5(a,c) |
-| `scripts/run_city_bootstrap.sh` | City-level bootstrap confidence intervals | Supplementary Fig. 1(a) |
-| `scripts/run_independent_calibration.sh` | Calibration-derived error radii and test-set coverage | Supplementary Fig. 1(b) |
-| `scripts/run_efficiency_measurement.sh` | Training-time and inference-time measurements | Supplementary Fig. 1(c,d) |
-| `scripts/run_ppo_penalty_sensitivity.sh` | PPO invalid-output penalty sensitivity | Supplementary Fig. 1(e) |
+| `scripts/run_city_bootstrap.sh` | City-level bootstrap confidence intervals | Supplementary Fig. 2(a) |
+| `scripts/run_independent_calibration.sh` | Calibration-derived error radii and test-set coverage | Supplementary Fig. 2(b) |
+| `scripts/run_efficiency_measurement.sh` | Training-time and inference-time measurements | Supplementary Fig. 2(c,d) |
+| `scripts/run_ppo_penalty_sensitivity.sh` | PPO invalid-output penalty sensitivity | Supplementary Fig. 2(e) |
 | `scripts/run_lora_similarity_threshold.sh` | Adapter cosine similarities and threshold screening | LoRA adapter-fusion analysis |
 | `scripts/run_tables.sh` | Assemble the main, regional, and ablation results | Tables 1–3 |
-| `scripts/run_figures.sh` | Reproduce all numerical and geographical manuscript panels from `data/figures/` and `resources/RESOURCES.md` | Figs. 2(a–h), 3(a–e), 4(a–c), 5(a,c), 6(b–d), and Supplementary Figs. 1(a–e), 2(a,b) |
-| `baseline/README.md` | Official repository references and default parameter configurations for all seven comparative baselines | Tables 1–2; Fig. 3(a,b); Supplementary Fig. 1(a–d) |
+| `scripts/run_figures.sh` | Reproduce all numerical and geographical manuscript panels from `data/figures/` and `resources/RESOURCES.md` | Figs. 2(a–h), 3(a–e), 4(a–c), 5(a,c), 6(b–d), and Supplementary Figs. 1(a,b), 2(a–e) |
+| `baseline/README.md` | Official repository references and default parameter configurations for all seven comparative baselines | Tables 1–2; Fig. 3(a,b); Supplementary Fig. 2(a–d) |
 | No plotting entry in the released repository | Framework schematic, prompt illustration, and text-only panels | Figs. 1, 2(i), 5(b,d), and 6(a) |
 
 ## API key handling

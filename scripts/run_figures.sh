@@ -107,11 +107,11 @@ else
   run_logged figures_fig3_cde_carto "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig3_cde_carto.py"
 fi
 
-echo "[5/7] Fig. 4(a-c), Fig. 5(a, c), and Supplementary Fig. 1(a-e) ..."
+echo "[5/7] Fig. 4(a-c), Fig. 5(a, c), and Supplementary Fig. 2(a-e) ..."
 if ! run_logged figures_fig4_a "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig4_a.py"; then
   handle_missing_external "Fig. 4(a)" "OpenStreetMap tile download failed (network access or ~/.cache/osm_tiles required)"
 fi
-run_logged figures_fig4_5_supp1 "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig4_5_supp1.py"
+run_logged figures_fig4_5_supp2 "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig4_5_supp2.py"
 
 echo "[6/7] Fig. 6(b-d) ..."
 if [[ ! -f "${NE_DIR}/ne_110m_land/ne_110m_land.shp" ]]; then
@@ -120,7 +120,7 @@ else
   run_logged figures_fig6_bcd "${PYTHON}" -W ignore "${FIG_SCRIPTS}/fig6_bcd.py"
 fi
 
-echo "[7/7] Supplementary Fig. 2(a, b) ..."
-run_logged figures_supp_fig2 "${PYTHON}" -W ignore "${FIG_SCRIPTS}/supp_fig2.py"
+echo "[7/7] Supplementary Fig. 1(a, b) ..."
+run_logged figures_supp_fig1 "${PYTHON}" -W ignore "${FIG_SCRIPTS}/supp_fig1.py"
 
 echo "=== Figure reproduction finished. Outputs saved under: ${FIGURE_DIR} ==="

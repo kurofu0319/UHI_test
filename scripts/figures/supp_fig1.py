@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce Supplementary Fig. 2 (LLM backbone & scaling comparison) from data/figures/SuppFig2/."""
+"""Reproduce Supplementary Fig. 1 (LLM backbone & scaling comparison) from data/figures/SuppFig1/."""
 import sys
 from pathlib import Path
 
@@ -22,7 +22,7 @@ SIZE_LABELS = ["Very Small", "Small", "Medium", "Large", "Very Large"]
 
 # Colour-blind-safe palette: neutral greys for base models, manuscript crimson for
 # DeepSeek-R1-Distill-Llama-8B (UHI-E3LLM), and ocean-blue scaling ramp for Qwen 7B / 14B / 32B.
-SUPP2_COLORS = {
+SUPP1_COLORS = {
     "Qwen-7B": "#9BA5AE",
     "Llama-8B": "#5A636A",
     "DeepSeek-R1-Distill-Llama-8B": "#B2182B",
@@ -58,9 +58,9 @@ def style_axis(ax):
     ax.tick_params(labelsize=12, colors="#222222")
 
 
-def supp_fig2():
-    df_a = pd.read_csv(S.DATA / "SuppFig2/SuppFig2a_overall_MAE.csv").set_index("model")
-    df_b = pd.read_csv(S.DATA / "SuppFig2/SuppFig2b_city_size_MAE.csv")
+def supp_fig1():
+    df_a = pd.read_csv(S.DATA / "SuppFig1/SuppFig1a_overall_MAE.csv").set_index("model")
+    df_b = pd.read_csv(S.DATA / "SuppFig1/SuppFig1b_city_size_MAE.csv")
 
     overall_mae = {m: float(df_a.loc[m, "overall_mae"]) for m in MODELS}
     bin_mae = {
@@ -87,7 +87,7 @@ def supp_fig2():
     x = np.arange(len(MODELS))
     ov = [overall_mae[m] for m in MODELS]
     bars = axes[0].bar(
-        x, ov, color=[SUPP2_COLORS[m] for m in MODELS],
+        x, ov, color=[SUPP1_COLORS[m] for m in MODELS],
         width=0.70, edgecolor="white", linewidth=0.8, zorder=3,
     )
     axes[0].set_ylabel("Mean absolute error (°C)")
@@ -115,7 +115,7 @@ def supp_fig2():
         main = m == "DeepSeek-R1-Distill-Llama-8B"
         axes[1].plot(
             xs, bin_mae[m],
-            color=SUPP2_COLORS[m], marker=MARKERS[m], linestyle=LINESTYLES[m],
+            color=SUPP1_COLORS[m], marker=MARKERS[m], linestyle=LINESTYLES[m],
             linewidth=2.8 if main else 2.3, markersize=8.5 if main else 7.5,
             zorder=5 if main else 3, label=m,
         )
@@ -134,13 +134,13 @@ def supp_fig2():
     axes[1].text(-0.11, 1.03, "b", transform=axes[1].transAxes, fontsize=24, fontweight="bold")
 
     fig.subplots_adjust(left=0.075, right=0.825, bottom=0.25, top=0.93)
-    out_dir = S.OUT / "SuppFig2"
+    out_dir = S.OUT / "SuppFig1"
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_dir / "SuppFig2.pdf", dpi=300, facecolor="white")
-    fig.savefig(out_dir / "SuppFig2.png", dpi=600, facecolor="white")
+    fig.savefig(out_dir / "SuppFig1.pdf", dpi=300, facecolor="white")
+    fig.savefig(out_dir / "SuppFig1.png", dpi=600, facecolor="white")
     plt.close(fig)
-    print("saved", out_dir / "SuppFig2")
+    print("saved", out_dir / "SuppFig1")
 
 
 if __name__ == "__main__":
-    supp_fig2()
+    supp_fig1()

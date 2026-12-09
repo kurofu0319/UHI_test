@@ -16,7 +16,7 @@ RES = Path(os.environ.get("FIGURE_RESOURCES_DIR", ROOT / "resources"))
 NE = RES / "natural_earth"
 OUT = Path(os.environ.get("FIGURE_DIR", ROOT / "outputs" / "figures"))
 
-# ---- unified method palette (Fig. 3a-b & Supplementary Fig. 1a-d: non-purple, CVD-safe) --
+# ---- unified method palette (Fig. 3a-b & Supplementary Fig. 2a-d: non-purple, CVD-safe) --
 METHOD_COLORS = {
     "UHI-E3LLM": "#B2182B",
     "LightGBM": "#0E3562",
@@ -28,7 +28,7 @@ METHOD_COLORS = {
     "ST-MTM": "#26292E",
 }
 FIG3_METHOD_COLORS = METHOD_COLORS
-SUPP1_METHOD_COLORS = METHOD_COLORS
+SUPP2_METHOD_COLORS = METHOD_COLORS
 DISPLAY = {m: (r"UHI-E$^3$LLM" if m == "UHI-E3LLM" else m) for m in METHOD_COLORS}
 
 # ---- five case-study cities (Fig. 4b): Crameri lipari ---------------------

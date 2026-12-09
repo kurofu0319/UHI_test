@@ -2,7 +2,7 @@
 
 Third-party base-map datasets and online map tiles are not redistributed in this repository. Before running `bash scripts/run_figures.sh` to reproduce the geographical map panels (**Figs. 2d–f, 3c–e, 4a, and 6b–d**), download the public resources below and place them at the exact paths listed relative to the repository root.
 
-All purely statistical figure panels (**Figs. 2a–c, 2g, 2h, 3a–b, 4b–c, 5a, 5c, and Supplementary Figs. 1a–e and 2a–b**) rely solely on the bundled datasets in `data/figures/` and require no external downloads.
+All purely statistical figure panels (**Figs. 2a–c, 2g, 2h, 3a–b, 4b–c, 5a, 5c, and Supplementary Figs. 1a–b and 2a–e**) rely solely on the bundled datasets in `data/figures/` and require no external downloads.
 
 ## 1. Köppen–Geiger Climate Classification (1991–2020, 1 km) — used in Fig. 2(d–f)
 
@@ -24,7 +24,7 @@ Download from <https://www.naturalearthdata.com/downloads/> (v5.1.x, Public Doma
 | Admin 0 – Maritime Indicators (1:10m, China point-of-view) | <https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_boundary_lines_maritime_indicator_chn.zip> | `resources/natural_earth/ne_10m_admin_0_boundary_lines_maritime_indicator_chn/ne_10m_admin_0_boundary_lines_maritime_indicator_chn.shp` | Figs. 2(f), 3(e) |
 | Land Polygons (1:110m) | <https://naciscdn.org/naturalearth/110m/physical/ne_110m_land.zip> | `resources/natural_earth/ne_110m_land/ne_110m_land.shp` | Fig. 6(b–d) |
 
-## 3. Online Map Tiles (fetched at runtime; not redistributed)
+## 3. Online Map Tiles 
 
 - **Fig. 3(c–e) — CARTO Positron (`light_nolabels`)**:
   - Obtain a free non-commercial CARTO Basemaps API key at <https://carto.com/basemaps/apikey> (CARTO Basemaps Terms: <https://carto.com/legal/basemap-terms>; attribution: `© OpenStreetMap contributors © CARTO`).
